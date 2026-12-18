@@ -1,0 +1,135 @@
+/* Ajustements de lisibilité et de mise en page, chargés après PortfolioExperience.css. */
+
+/* Titres : les lettres se touchaient, on desserre l'interlettrage. */
+.portfolio-shell .display-title,
+.portfolio-shell .section-heading h2,
+.portfolio-shell .combined-tech-heading h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); letter-spacing: -.03em; line-height: 1.06; }
+.portfolio-shell .contact-section h2 { letter-spacing: -.035em; line-height: 1; }
+.portfolio-shell .hero-copy h1 { letter-spacing: -.045em; line-height: .92; }
+.portfolio-shell .hero-copy h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); letter-spacing: -.015em; }
+.portfolio-shell h3 { letter-spacing: -.01em; }
+
+/* Accueil */
+.portfolio-shell .availability { align-items: center; background: rgba(12, 14, 18, .72); border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; color: var(--cream); display: inline-flex; font-size: 13px; font-weight: 600; gap: 10px; line-height: 1.3; margin: 0 0 24px; padding: 9px 16px; }
+.portfolio-shell .availability i { background: #3ddc84; border-radius: 50%; flex: none; height: 8px; width: 8px; }
+.portfolio-shell .hero-role { font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 700; }
+.portfolio-shell .hero-description { color: rgba(255, 255, 255, .84); font-size: 16px; max-width: 430px; }
+.portfolio-shell .hero-section { padding-bottom: 90px; padding-top: 130px; }
+.portfolio-shell .portrait-navigation { transition: opacity .25s ease, visibility .25s ease; }
+.portfolio-shell .portrait-navigation.is-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* Expérience : une colonne, la carte suit la hauteur de son contenu. */
+.portfolio-shell .timeline { border-left: 0; display: grid; gap: 28px; margin: 52px 0 0; max-width: 1180px; padding-left: 0; }
+.portfolio-shell .timeline::before { bottom: 0; height: auto; left: 21px; top: 10px; width: 2px; }
+.portfolio-shell .timeline-item { margin: 0; min-height: 0; padding: 0 0 0 72px; }
+.portfolio-shell .timeline-dot { border-width: 5px; height: 44px; left: 0; top: 22px; width: 44px; }
+.portfolio-shell .timeline-item .experience-card { left: auto; min-height: 0; padding: 28px 32px 30px; position: relative; right: auto; top: auto; width: 100%; }
+.portfolio-shell .experience-head { align-items: flex-start; display: flex; gap: 24px; justify-content: space-between; }
+.portfolio-shell .experience-card h3 { font-size: 24px; margin: 0 0 6px; }
+.portfolio-shell .experience-card h4 { color: var(--orange-bright); font-size: 14px; letter-spacing: 0; margin: 0; text-transform: none; }
+.portfolio-shell .timeline-item .experience-card .timeline-date { flex: none; font-size: 12px; left: auto; letter-spacing: .02em; margin: 0; padding: 8px 12px; position: static; right: auto; }
+.portfolio-shell .experience-body { border-top: 1px solid rgba(255, 255, 255, .11); display: grid; gap: 40px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); margin-top: 22px; padding-top: 22px; }
+.portfolio-shell .experience-card p { color: rgba(255, 255, 255, .82); font-size: 15px; line-height: 1.65; margin: 0; }
+.portfolio-shell .experience-card ul { border-top: 0; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.55; margin: 0; padding: 0 0 0 18px; }
+.portfolio-shell .experience-card li { margin-bottom: 8px; }
+.portfolio-shell .experience-card li::marker { color: var(--orange); }
+
+/* Projets */
+.portfolio-shell .project-image img { object-position: 50% 0; width: 100%; }
+.portfolio-shell .project-cover { align-items: center; background: linear-gradient(150deg, #2b1a12, #14110f 70%); display: flex; height: 100%; justify-content: center; width: 100%; }
+.portfolio-shell .project-cover svg { color: var(--orange-bright); font-size: 64px; }
+.portfolio-shell .project-card { display: flex; flex-direction: column; }
+.portfolio-shell .project-content { display: flex; flex: 1; flex-direction: column; }
+.portfolio-shell .project-content p { color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.6; }
+.portfolio-shell .project-links { display: flex; gap: 12px; margin-top: auto; padding-top: 20px; }
+.portfolio-shell .project-link { border: 1px solid rgba(255, 116, 25, .45); border-radius: 8px; flex: 1; font-size: 12px; justify-content: center; margin: 0; padding: 12px; }
+.portfolio-shell .project-link:hover { background: rgba(255, 91, 11, .16); color: #fff; }
+.portfolio-shell .other-projects-card { align-self: stretch; grid-column: 1 / -1; justify-self: stretch; width: auto; }
+.portfolio-shell .other-projects-card .project-image { display: none; }
+.portfolio-shell .other-projects-card .project-content { align-items: center; flex-direction: row; gap: 24px; justify-content: space-between; padding: 24px 28px; }
+.portfolio-shell .other-projects-card .project-content p { flex: 1; font-size: 14px; margin: 0; }
+.portfolio-shell .other-projects-card .project-content h3 { font-size: 20px; margin: 0; }
+.portfolio-shell .other-projects-card .tag-list { display: none; }
+.portfolio-shell .other-projects-card .project-links { margin: 0; padding: 0; }
+.portfolio-shell .other-projects-card .project-link { padding: 12px 20px; }
+
+/* Petits textes : taille minimale lisible */
+.portfolio-shell .tag-list span,
+.portfolio-shell .project-content .tag-list span,
+.portfolio-shell .experience-card .tag-list span,
+.portfolio-shell .combined-expertise-section .card-tags span { font-size: 12px; line-height: 1.2; padding: 6px 9px; }
+.portfolio-shell .combined-expertise-section .expertise-card p { font-size: 14px; }
+.portfolio-shell .education-list-new b { font-size: 13px; }
+.portfolio-shell .education-list-new h3 { font-size: 17px; }
+.portfolio-shell .education-list-new p,
+.portfolio-shell .language-line { font-size: 14px; }
+.portfolio-shell .combined-tech-heading p,
+.portfolio-shell .contact-meta a { font-size: 15px; }
+.portfolio-shell .contact-meta span,
+.portfolio-shell .contact-meta small { font-size: 12px; }
+.portfolio-shell .contact-meta small { color: rgba(255, 255, 255, .6); }
+.portfolio-shell .cert-card .cert-content p { font-size: 14px; }
+
+/* Technologies : cartes plus compactes */
+.portfolio-shell .tech-grid { gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); max-width: none; }
+.portfolio-shell .tech-card { min-height: 0; padding: 22px 14px 20px; }
+.portfolio-shell .tech-card > p,
+.portfolio-shell .tech-card > span { display: none; }
+.portfolio-shell .tech-card h3 { font-size: 15px; margin-bottom: 0; text-align: center; }
+
+.portfolio-shell a:focus-visible,
+.portfolio-shell button:focus-visible { outline: 3px solid var(--orange-bright); outline-offset: 3px; }
+
+@media (max-width: 1250px) {
+  .portfolio-shell .main-nav button { font-size: 11px; padding: 12px 9px; }
+}
+@media (max-width: 950px) {
+  .portfolio-shell .experience-body { gap: 22px; grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .portfolio-shell .hero-section { padding-top: 120px; }
+  .portfolio-shell .portrait-navigation { display: none; }
+  .portfolio-shell .availability { font-size: 12px; margin-bottom: 20px; padding: 8px 13px; }
+  .portfolio-shell .timeline { gap: 20px; margin-top: 34px; }
+  .portfolio-shell .timeline::before { left: 13px; }
+  .portfolio-shell .timeline-item { margin: 0; padding: 0 0 0 38px; }
+  .portfolio-shell .timeline-dot { border-width: 3px; height: 28px; left: 0; top: 22px; width: 28px; }
+  .portfolio-shell .timeline-dot svg { font-size: 12px; }
+  .portfolio-shell .timeline-item .experience-card { left: auto !important; padding: 20px 18px 22px; width: 100%; }
+  .portfolio-shell .experience-head { flex-direction: column-reverse; gap: 12px; }
+  .portfolio-shell .experience-card h3 { font-size: 20px; }
+  .portfolio-shell .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-shell .other-projects-card .project-content { align-items: stretch; flex-direction: column; gap: 14px; padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell *,
+  .portfolio-shell *::before,
+  .portfolio-shell *::after { animation: none !important; transition: none !important; }
+}
+
+/* En-tête lisible sur les sections claires comme sur les sections sombres. */
+.portfolio-shell .brand-mark,
+.portfolio-shell .header-cta { background: rgba(17, 18, 21, .92); }
+.portfolio-shell .header-cta { color: #fff; }
+
+@media (max-width: 650px) {
+  .portfolio-shell .header-cta { display: none; }
+  /* Le texte démarre sous le visage ; le bas de l'accueil reste libre pour les boutons flottants. */
+  .portfolio-shell .hero-section { padding-bottom: 120px; padding-top: 270px; }
+  .portfolio-shell .hero-description { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+}
+
+.portfolio-shell .main-nav .nav-contact { display: none; }
+@media (max-width: 650px) {
+  .portfolio-shell .main-nav .nav-contact { display: block; }
+  .portfolio-shell .hero-section { padding-top: 240px; }
+  .portfolio-shell .terminal-launcher,
+  .portfolio-shell .chat-launcher { background: rgba(17, 18, 21, .92); font-size: 17px; height: 46px; width: 46px; }
+  .portfolio-shell .terminal-launcher { left: 12px; }
+  .portfolio-shell .chat-launcher { right: 12px; }
+}
+
+/* Le terminal est un bonus pour clavier : sur mobile il couvrait le bouton principal. */
+@media (max-width: 650px) {
+  .portfolio-shell .terminal-launcher { display: none; }
+}

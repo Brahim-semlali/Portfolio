@@ -53,7 +53,6 @@ export const PROJECT_OVERRIDES = {
       fr: "Application web gamifiée pour l'apprentissage des stratégies d'entreprise (VRIO, SWOT) avec points, badges, quiz interactifs et authentification JWT.",
       en: "Gamified web app to learn business strategy (VRIO, SWOT) with points, badges, interactive quizzes and JWT authentication.",
     },
-    demoLink: "https://learn-strategies.vercel.app",
     stack: ["React", "TypeScript", "MongoDB"],
   },
   "Vactis-Backend": {
