@@ -38,6 +38,7 @@ import { defaultPortfolioData, getPortfolioData, subscribeToPortfolioData } from
 import { backgrounds, sectionToIndex } from "./AnimatedHeroBackground";
 import { ICONS as techIconDefinitions } from "./Projects/TechLogos";
 import { useLanguage } from "../i18n/LanguageContext";
+import { AutoProgress, useAutoAdvance } from "./AutoAdvance";
 import "./PortfolioExperience.css";
 import "./PortfolioRefinements.css";
 
@@ -112,6 +113,8 @@ function TechnologyLogo({ tech, customLogos }) {
 }
 
 function TechnologyPanel({ activeTech, setActiveTech, lang, techGroupLabels, description, customLogos }) {
+  const groups = Object.keys(techGroups);
+  const auto = useAutoAdvance(() => setActiveTech(groups[(groups.indexOf(activeTech) + 1) % groups.length]));
   return (
     <section className="combined-tech-section page-section">
       <div className="combined-tech-panel">
@@ -122,10 +125,35 @@ function TechnologyPanel({ activeTech, setActiveTech, lang, techGroupLabels, des
           </div>
           <p>{description}</p>
         </div>
-        <div className="tech-tabs">{Object.keys(techGroups).map((group, index) => <button className={activeTech === group ? "active" : ""} key={group} onClick={() => setActiveTech(group)}><span>0{index + 1}</span>{techGroupLabels[group] || group}</button>)}</div>
-        <div className="tech-grid">{techGroups[activeTech].map((tech, index) => <article className="tech-card" key={tech} style={{ "--card-index": index }}><div className="tech-symbol"><TechnologyLogo tech={tech} customLogos={customLogos} /></div><h3>{tech}</h3><p>{techGroupLabels[activeTech] || activeTech}</p><span>0{index + 1}</span></article>)}</div>
+        <div ref={auto.ref}>
+          <div className="tech-tabs">{groups.map((group, index) => <button className={activeTech === group ? "active" : ""} key={group} onClick={() => { auto.stop(); setActiveTech(group); }}><span>0{index + 1}</span>{techGroupLabels[group] || group}{activeTech === group && <AutoProgress auto={auto} />}</button>)}</div>
+          <div className="tech-grid" key={activeTech}>{techGroups[activeTech].map((tech, index) => <article className="tech-card" key={tech} style={{ "--card-index": index }}><div className="tech-symbol"><TechnologyLogo tech={tech} customLogos={customLogos} /></div><h3>{tech}</h3><p>{techGroupLabels[activeTech] || activeTech}</p><span>0{index + 1}</span></article>)}</div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function CertificationList({ lang }) {
+  const [active, setActive] = useState(0);
+  const auto = useAutoAdvance(() => {
+    const next = (active + 1) % certifications.length;
+    const grid = auto.ref.current;
+    const card = grid?.children[next];
+    // Défilement horizontal seulement : la page elle-même ne bouge pas.
+    if (card) grid.scrollTo({ left: card.offsetLeft - grid.children[0].offsetLeft, behavior: "smooth" });
+    setActive(next);
+  });
+  return (
+    <div className="cert-grid" ref={auto.ref} onPointerDown={auto.stop}>
+      {certifications.map((cert, index) => (
+        <article className={`cert-card ${!auto.stopped && active === index ? "is-active" : ""}`} key={cert.id}>
+          <div className="cert-image-wrap">{certificateImages[cert.id] ? <img src={certificateImages[cert.id]} alt={`${cert.title} certificate`} /> : <div className="cert-image-fallback"><AiOutlineCheckCircle /></div>}<span className="card-number">0{index + 1}</span></div>
+          <div className="cert-content"><p className="orange-label">{cert.issuer}</p><h3>{cert.title}</h3><p>{cert.year} · {localizedText(cert.description, lang)}</p><div className="tag-list">{localizedText(cert.skills, lang).map((skill) => <span key={skill}>{skill}</span>)}</div><a href={cert.verifyUrl} target="_blank" rel="noreferrer">{lang === "en" ? "VERIFY CREDENTIAL" : "VÉRIFIER LE CERTIFICAT"} <AiOutlineArrowDown /></a></div>
+          {active === index && <AutoProgress auto={auto} />}
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -228,7 +256,7 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
   const navItems = [
     ["about", t("nav.about")], ["education", lang === "en" ? "Education" : "Formation"], ["expertise", lang === "en" ? "Skills" : "Compétences"], ["experience", t("nav.experience")], ["projects", t("nav.projects")], ["github", content.activityNav], ["certifications", t("nav.certifications")],
   ];
-  const [activeTech, setActiveTech] = useState("Frameworks");
+  const [activeTech, setActiveTech] = useState(Object.keys(techGroups)[0]);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -357,7 +385,7 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
 
         <section id="projects" className="page-section projects-section"><div className="center-heading"><p className="eyebrow">{content.projectsTag} <i /></p><h2 className="display-title">{content.projectsTitle}</h2><p className="muted-copy">{content.projectsCopy}</p></div><div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${project.isOtherProjects ? "other-projects-card" : ""}`} key={`${project.title}-${index}`}><div className="project-image">{project.videoUrl ? <video src={project.videoUrl} controls preload="metadata" /> : project.image ? <img src={project.image} alt={project.title} loading="lazy" /> : project.CoverIcon ? <div className="project-cover"><project.CoverIcon aria-hidden="true" /></div> : <AiFillGithub aria-hidden="true" />}<span>0{index + 1}</span></div><div className="project-content"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a className="project-link" href={project.link} target="_blank" rel="noreferrer">{project.demoUrl ? (lang === "en" ? "VIEW DEMO" : "VOIR LA DÉMO") : (lang === "en" ? "VIEW ON GITHUB" : "VOIR SUR GITHUB")} <AiOutlineArrowDown /></a>{project.githubLink && project.githubLink !== project.link && <a className="project-link" href={project.githubLink} target="_blank" rel="noreferrer">GitHub <AiFillGithub /></a>}</div></div></article>)}</div></section>
 
-        <section id="certifications" className="page-section certifications-section"><div className="section-label"><span>{content.certificationsTag}</span><i /></div><h2 className="display-title">{content.certificationsTitle}</h2><div className="cert-grid">{certifications.map((cert, index) => <article className="cert-card" key={cert.id}><div className="cert-image-wrap">{certificateImages[cert.id] ? <img src={certificateImages[cert.id]} alt={`${cert.title} certificate`} /> : <div className="cert-image-fallback"><AiOutlineCheckCircle /></div>}<span className="card-number">0{index + 1}</span></div><div className="cert-content"><p className="orange-label">{cert.issuer}</p><h3>{cert.title}</h3><p>{cert.year} · {localizedText(cert.description, lang)}</p><div className="tag-list">{localizedText(cert.skills, lang).map((skill) => <span key={skill}>{skill}</span>)}</div><a href={cert.verifyUrl} target="_blank" rel="noreferrer">{lang === "en" ? "VERIFY CREDENTIAL" : "VÉRIFIER LE CERTIFICAT"} <AiOutlineArrowDown /></a></div></article>)}</div></section>
+        <section id="certifications" className="page-section certifications-section"><div className="section-label"><span>{content.certificationsTag}</span><i /></div><h2 className="display-title">{content.certificationsTitle}</h2><CertificationList lang={lang} /></section>
 
         <Github />
         <Leetcode />

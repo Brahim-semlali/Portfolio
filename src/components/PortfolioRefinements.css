@@ -101,11 +101,6 @@
   .portfolio-shell .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio-shell .other-projects-card .project-content { align-items: stretch; flex-direction: column; gap: 14px; padding: 22px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-shell *,
-  .portfolio-shell *::before,
-  .portfolio-shell *::after { animation: none !important; transition: none !important; }
-}
 
 /* En-tête lisible sur les sections claires comme sur les sections sombres. */
 .portfolio-shell .brand-mark,
@@ -133,3 +128,18 @@
 @media (max-width: 650px) {
   .portfolio-shell .terminal-launcher { display: none; }
 }
+
+/* Passage automatique : technologies et certificats. */
+.portfolio-shell .auto-progress { animation: auto-progress 4s linear forwards; background: #fff; bottom: 0; height: 3px; left: 0; position: absolute; transform: scaleX(0); transform-origin: left; width: 100%; }
+@keyframes auto-progress { to { transform: scaleX(1); } }
+.portfolio-shell .tech-tabs button { overflow: hidden; position: relative; }
+.portfolio-shell .tech-card { animation: tech-card-in .45s ease both; animation-delay: calc(var(--card-index, 0) * 50ms); }
+@keyframes tech-card-in { from { opacity: 0; transform: translateX(28px); } }
+.portfolio-shell .cert-card { transition: border-color .4s ease, box-shadow .4s ease, transform .4s ease; }
+.portfolio-shell .cert-card.is-active { border-color: var(--orange-bright); box-shadow: 0 0 34px rgba(255, 91, 11, .28); }
+.portfolio-shell .cert-card .auto-progress { background: var(--orange-bright); }
+@media (prefers-reduced-motion: reduce) {
+  /* Animations réduites : simple fondu, sans glissement. */
+  .portfolio-shell .tech-card { animation-name: tech-card-fade; }
+}
+@keyframes tech-card-fade { from { opacity: 0; } }
