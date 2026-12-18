@@ -4,9 +4,11 @@ import Button from "react-bootstrap/esm/Button";
 import { BsArrowLeft, BsCalendar3, BsGeoAlt, BsGithub } from "react-icons/bs";
 import { CgWebsite } from "react-icons/cg";
 import { useLanguage } from "../../i18n/LanguageContext";
-import experienceData from "./experienceData";
+import rawExperienceData, { localizeExperience } from "./experienceData";
 import TechLogos from "../Projects/TechLogos";
 import "./ExperienceSection.css";
+
+const experienceData = rawExperienceData.map((item) => localizeExperience(item, "fr"));
 
 export default function ExperienceDetail() {
     const { id } = useParams();

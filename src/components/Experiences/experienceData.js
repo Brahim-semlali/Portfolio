@@ -1,27 +1,37 @@
-// src/data/experienceData.js
-// Données des expériences professionnelles — à personnaliser (images, dates si besoin)
+// Données des expériences professionnelles, de la plus ancienne à la plus récente.
+// Les textes sont bilingues ({ fr, en }) ; localizeExperience() renvoie la langue demandée.
 
 const experienceData = [
     {
         id: "titrit",
         company: "Titrit Technologies",
-        role: "Développeur Full Stack (Stage PFE)",
-        period: "04/2025 – 06/2025",
-        location: "Casablanca, Maroc",
+        role: { fr: "Développeur Full Stack (Stage PFE de Licence)", en: "Full Stack Developer (Bachelor's final-year internship)" },
+        period: "04/2025 – 08/2025",
+        location: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
         logo: "/Images/experience/titrit-logo.png",
-        shortDescription:
-            "Portail web de gestion du cycle de vie des tokens de paiement bancaire.",
-        fullDescription:
-            "Développement d'un portail permettant de gérer l'intégralité du cycle de vie des tokens de paiement bancaire, de leur création à leur révocation, en lien avec un fournisseur TSP (Token Service Provider). Le projet couvrait l'authentification sécurisée, la gestion fine des rôles et un système complet de traçabilité des actions.",
-        tasks: [
-            "Développement de l'interface React.js responsive avec authentification JWT",
-            "Mise en place de la gestion des rôles et permissions utilisateurs",
-            "Développement du backend avec Django REST Framework connecté à PostgreSQL",
-            "Intégration avec le TSP via une API REST sécurisée",
-            "Conception d'un moteur de journalisation (logs) de toutes les actions sensibles",
-            "Simulation HTTPS en environnement local avec mkcert pour tester la sécurité",
-        ],
-        stack: ["React.js", "Django REST Framework", "PostgreSQL", "JWT", "mkcert", "GitHub", "Postman"],
+        shortDescription: {
+            fr: "Portail web de gestion du cycle de vie des tokens de paiement bancaire.",
+            en: "Web portal managing the lifecycle of bank payment tokens.",
+        },
+        fullDescription: {
+            fr: "Portail de gestion du cycle de vie des tokens de paiement bancaire, de leur création à leur révocation, en lien avec un fournisseur TSP (Token Service Provider).",
+            en: "Portal managing the full lifecycle of bank payment tokens, from creation to revocation, connected to a Token Service Provider (TSP).",
+        },
+        tasks: {
+            fr: [
+                "Interface React.js responsive avec authentification JWT et gestion des rôles / permissions",
+                "Backend Django REST Framework connecté à PostgreSQL et au TSP via une API REST sécurisée",
+                "Journalisation de toutes les actions sensibles",
+                "Simulation HTTPS en local avec mkcert pour tester la sécurité",
+            ],
+            en: [
+                "Responsive React.js interface with JWT authentication and role / permission management",
+                "Django REST Framework backend connected to PostgreSQL and to the TSP through a secured REST API",
+                "Logging of every sensitive action",
+                "Local HTTPS simulation with mkcert to test security",
+            ],
+        },
+        stack: ["React.js", "Django REST Framework", "PostgreSQL", "JWT", "mkcert", "Postman"],
         ghLink: "https://github.com/Brahim-semlali/life-cycle-token",
         demoLink: "",
         images: [
@@ -32,22 +42,32 @@ const experienceData = [
     {
         id: "orchid-island",
         company: "Orchid Island",
-        role: "Développeur Full Stack (Stage)",
-        period: "2026",
-        location: "Maroc",
+        role: { fr: "Développeur Full Stack (Stage)", en: "Full Stack Developer (Internship)" },
+        period: "05/2026 – 07/2026",
+        location: { fr: "Marrakech, Maroc", en: "Marrakech, Morocco" },
         logo: "/Images/experience/orchid-logo.png",
-        shortDescription:
-            "Plateforme PropTech de cartographie foncière (OrchidIsland.immo / GateOne.immo).",
-        fullDescription:
-            "Contribution au développement d'une plateforme PropTech dédiée à l'intelligence foncière : migration et exploitation de données géospatiales, puis développement d'une application cartographique interactive pour visualiser et interroger le foncier par zone et par secteur.",
-        tasks: [
-            "Migration des données géospatiales de MapInfo vers PostGIS (Phase A)",
-            "Automatisation de l'import des couches de données avec ogr2ogr (zones, bornes, voiries...)",
-            "Développement du frontend React connecté à un backend Spring Boot (Phase B)",
-            "Construction de l'application cartographique \"Orchid Island Land Intelligence\" avec filtre par secteur et panneau d'information par zone",
-            "Rédaction de scripts d'import PostgreSQL/PostGIS (création de tables, conversion de géométries)",
-            "Conception d'un assistant RAG (FastAPI + LangChain + pgvector) pour interroger 60 documents fonciers scannés",
-        ],
+        shortDescription: {
+            fr: "Plateforme PropTech d'intelligence foncière.",
+            en: "PropTech land-intelligence platform.",
+        },
+        fullDescription: {
+            fr: "Plateforme PropTech d'intelligence foncière : migration et exploitation de données géospatiales, puis application cartographique interactive pour visualiser et interroger le foncier par zone et par secteur.",
+            en: "PropTech land-intelligence platform: migration and use of geospatial data, then an interactive map application to view and query land by zone and by sector.",
+        },
+        tasks: {
+            fr: [
+                "Migration des données géospatiales de MapInfo vers PostGIS",
+                "Automatisation de l'import des couches (zones, bornes, voiries) avec ogr2ogr et des scripts SQL",
+                "Application cartographique React / Spring Boot avec filtre par secteur et fiche d'information par zone",
+                "Assistant RAG (FastAPI, LangChain, pgvector) pour interroger 60 documents fonciers scannés",
+            ],
+            en: [
+                "Migration of geospatial data from MapInfo to PostGIS",
+                "Automated import of map layers (zones, markers, roads) with ogr2ogr and SQL scripts",
+                "React / Spring Boot map application with sector filter and an information panel per zone",
+                "RAG assistant (FastAPI, LangChain, pgvector) to query 60 scanned land documents",
+            ],
+        },
         stack: ["React", "Spring Boot", "PostGIS", "PostgreSQL", "FastAPI", "LangChain"],
         ghLink: "",
         demoLink: "",
@@ -59,24 +79,36 @@ const experienceData = [
     {
         id: "vactis",
         company: "Vactis",
-        role: "Développeur Full Stack (Stage)",
-        period: "06/2026 – 08/2026",
-        location: "Marrakech, Maroc",
+        role: { fr: "Développeur Full Stack (Stage)", en: "Full Stack Developer (Internship)" },
+        period: "07/2026 – 10/2026",
+        location: { fr: "Marrakech, Maroc", en: "Marrakech, Morocco" },
         logo: "/Images/experience/vactis-logo.png",
-        shortDescription:
-            "Système de suivi de la relation médecins–laboratoire pour un laboratoire d'analyses.",
-        fullDescription:
-            "Développement d'une application permettant à un laboratoire d'analyses médicales de gérer son portefeuille de médecins prescripteurs : suivi de l'historique des envois de patients, calcul d'indicateurs d'activité par médecin, détection automatique des périodes d'inactivité et système de segmentation pour prioriser les relances.",
-        tasks: [
-            "Développement backend Spring Boot / frontend React avec authentification JWT",
-            "Conception et itération du Modèle Conceptuel de Données (MCD) de v6 à v7 sur draw.io",
-            "Mise en place de menus dynamiques avec contrôle d'accès basé sur les rôles",
-            "Documentation de l'API avec Swagger / SpringDoc",
-            "Développement du moteur de scoring : calcul du score de valeur (potentiel, performance, poids économique) et segmentation automatique des médecins (A/B/C/D)",
-            "Implémentation de l'historisation des retours terrain et des notifications de relance",
-        ],
+        shortDescription: {
+            fr: "Suivi de la relation médecins pour un laboratoire d'analyses.",
+            en: "Doctor relationship tracking for a medical laboratory.",
+        },
+        fullDescription: {
+            fr: "Système de suivi de la relation médecins pour un laboratoire d'analyses : indicateurs d'activité par médecin, détection automatique des périodes d'inactivité ou de ralentissement, et notifications pour relancer les médecins concernés.",
+            en: "Doctor relationship tracking system for a medical laboratory: activity indicators per doctor, automatic detection of inactivity or slowdown, and notifications to follow up with the doctors concerned.",
+        },
+        tasks: {
+            fr: [
+                "Backend Spring Boot et frontend React avec authentification JWT",
+                "Moteur de scoring (potentiel, performance, poids économique) et segmentation automatique des médecins (A/B/C/D)",
+                "Menus dynamiques et contrôle d'accès basé sur les rôles",
+                "Historique des retours terrain et notifications de relance",
+                "Modèle conceptuel de données et documentation de l'API avec Swagger",
+            ],
+            en: [
+                "Spring Boot backend and React frontend with JWT authentication",
+                "Scoring engine (potential, performance, economic weight) and automatic segmentation of doctors (A/B/C/D)",
+                "Dynamic menus and role-based access control",
+                "History of field feedback and follow-up notifications",
+                "Conceptual data model and API documentation with Swagger",
+            ],
+        },
         stack: ["Spring Boot", "React", "PostgreSQL", "JWT", "API REST", "Swagger"],
-        ghLink: "",
+        ghLink: "https://github.com/Brahim-semlali/Vactis-Backend",
         demoLink: "",
         images: [
             "/Images/experience/vactis-1.png",
@@ -84,5 +116,19 @@ const experienceData = [
         ],
     },
 ];
+
+const pick = (value, lang) =>
+    value && typeof value === "object" && !Array.isArray(value) ? value[lang] || value.fr : value;
+
+export function localizeExperience(item, lang) {
+    return {
+        ...item,
+        role: pick(item.role, lang),
+        location: pick(item.location, lang),
+        shortDescription: pick(item.shortDescription, lang),
+        fullDescription: pick(item.fullDescription, lang),
+        tasks: pick(item.tasks, lang),
+    };
+}
 
 export default experienceData;

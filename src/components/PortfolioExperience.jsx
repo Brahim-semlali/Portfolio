@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import axios from "axios";
 import {
   AiFillGithub,
-  AiFillInstagram,
   AiFillLinkedin,
   AiOutlineArrowDown,
   AiOutlineCode,
@@ -17,8 +15,8 @@ import {
   AiOutlineCheckCircle,
 } from "react-icons/ai";
 import { BsBriefcase, BsCloud, BsCpu, BsTerminal } from "react-icons/bs";
-import { FaFacebookF, FaJava, FaKey, FaLink, FaReact } from "react-icons/fa";
-import { SiBootstrap, SiDocker, SiFastapi, SiJira, SiPostgresql, SiPostman, SiPython, SiReact, SiSpringboot, SiSpringsecurity } from "react-icons/si";
+import { FaKey, FaLink, FaReact } from "react-icons/fa";
+import { SiBootstrap, SiDocker, SiFastapi, SiJira, SiPostgresql, SiPostman, SiPython, SiPytorch, SiReact, SiSpringboot, SiSpringsecurity } from "react-icons/si";
 import blogImage from "../Assets/Projects/blog.png";
 import chatifyImage from "../Assets/Projects/chatify.png";
 import leafImage from "../Assets/Projects/leaf.png";
@@ -28,50 +26,30 @@ import PythonLogo from "../Assets/TechIcons/Python.svg";
 import CppLogo from "../Assets/TechIcons/C++.svg";
 import TypescriptLogo from "../Assets/TechIcons/Typescript.svg";
 import SqlLogo from "../Assets/TechIcons/SQL.svg";
+import VsCodeLogo from "../Assets/TechIcons/vscode.svg";
+import IntellijLogo from "../Assets/TechIcons/intellij-idea.svg";
 import mysqlCertificate from "../Assets/Mysql.png";
 import researchCertificate from "../Assets/research.png";
-import experienceData from "./Experiences/experienceData";
+import experienceData, { localizeExperience } from "./Experiences/experienceData";
 import Github from "./About/Github";
 import Leetcode from "./About/Leetcode";
 import certifications from "../data/certifications";
 import { PROJECT_OVERRIDES, localizedText } from "../data/projectPriority";
-import { getPortfolioData, subscribeToPortfolioData } from "../data/portfolioStore";
+import { defaultPortfolioData, getPortfolioData, subscribeToPortfolioData } from "../data/portfolioStore";
 import { backgrounds, sectionToIndex } from "./AnimatedHeroBackground";
 import { ICONS as techIconDefinitions } from "./Projects/TechLogos";
 import { useLanguage } from "../i18n/LanguageContext";
 import "./PortfolioExperience.css";
 
 const expertise = [
-  { number: "01", icon: <FaReact />, title: "Développement Full Stack", description: "Applications web fiables, de l'interface utilisateur jusqu'à l'API.", tags: "React · Spring Boot · API REST", tools: [[SiReact, "#61DAFB"], [SiSpringboot, "#6DB33F"], [FaLink, "#45E0D0"]] },
+  { number: "01", icon: <FaReact />, title: "Développement Full Stack", description: "Applications web fiables, de l'interface utilisateur jusqu'à l'API.", tags: "React · Spring Boot · Django REST", tools: [[SiReact, "#61DAFB"], [SiSpringboot, "#6DB33F"], [FaLink, "#45E0D0"]] },
   { number: "02", icon: <AiOutlineDatabase />, title: "Bases de données", description: "Conception, gestion et exploitation de bases de données adaptées aux besoins métier.", tags: "PostgreSQL · MySQL · SQL · Conception", tools: [[SiPostgresql, "#4169E1"]] },
   { number: "03", icon: <AiOutlineCode />, title: "Interfaces & Frontend", description: "Interfaces modernes, responsives et accessibles pour des expériences claires.", tags: "JavaScript · TypeScript · React · Bootstrap", tools: [[SiReact, "#61DAFB"], [SiBootstrap, "#7952B3"]] },
-  { number: "04", icon: <BsCpu />, title: "Data & Intelligence artificielle", description: "Analyse de données, modèles prédictifs et intégration de fonctionnalités intelligentes.", tags: "Python · FastAPI · LangChain · Machine Learning", tools: [[SiPython, "#3776AB"], [SiFastapi, "#009688"]] },
-  { number: "05", icon: <BsCloud />, title: "Architecture & DevOps", description: "Conception logicielle, sécurité, automatisation et livraison de solutions fiables.", tags: "Docker · Postman · Jira · POO", tools: [[SiDocker, "#2496ED"], [SiPostman, "#FF6C37"], [SiJira, "#2684FF"]] },
+  { number: "04", icon: <BsCpu />, title: "Data & Intelligence artificielle", description: "Modèles de machine learning et deep learning, API LLM, de la préparation des données au déploiement.", tags: "Python · PyTorch · FastAPI · LangChain", tools: [[SiPython, "#3776AB"], [SiPytorch, "#EE4C2C"], [SiFastapi, "#009688"]] },
+  { number: "05", icon: <BsCloud />, title: "Architecture & DevOps", description: "Conception logicielle, sécurité, automatisation et livraison de solutions fiables.", tags: "Docker · Postman · Jira · UML", tools: [[SiDocker, "#2496ED"], [SiPostman, "#FF6C37"], [SiJira, "#2684FF"]] },
 ];
 
-const techGroups = {
-  Languages: ["Java", "JavaScript", "Python", "C / C++", "TypeScript", "SQL"],
-  Frameworks: ["React.js", "Django REST", "Spring Boot", "FastAPI", "Bootstrap"],
-  Databases: ["PostgreSQL", "MySQL", "MongoDB", "PostGIS"],
-  "Data & AI": ["Machine Learning", "LangChain", "RAG", "Pandas", "Data Analysis"],
-  DevOps: ["Docker", "Git / GitHub", "CI/CD", "Postman", "REST API"],
-  "Tech & Other": ["VS Code", "IntelliJ IDEA", "Google Chrome", "JWT", "OAuth", "Spring Security", "Jira", "POO", "Conception"],
-};
-
-const projects = [
-  { image: blogImage, title: "S7aFit", description: "Plateforme HealthTech avec coach IA, reconnaissance de repas, plans personnalisés et dashboard analytique.", tags: ["React", "TypeScript", "FastAPI"] },
-  { image: chatifyImage, title: "Life Cycle Token", description: "Portail de gestion du cycle de vie des tokens de paiement bancaire réalisé chez Titrit Technologies.", tags: ["React", "Django REST", "PostgreSQL"] },
-  { image: leafImage, title: "Gestion des stages PFE", description: "Application de gestion du cycle de vie des stages : étudiants, entreprises, encadrants et validations.", tags: ["React", "Spring Boot", "Java"] },
-];
-
-const FEATURED_REPOSITORIES = [
-  "life-cycle-token",
-  "Calorie_Mate_App_FrontEnd",
-  "Vactis-Backend",
-  "Gestion_stage_pfe_BackEnd",
-  "Learn_Strategies",
-  "Gestion_stage_pfe_FontEnd",
-];
+const techGroups = defaultPortfolioData.skills.groups;
 
 const techLogos = {
   Java: JavaLogo,
@@ -90,24 +68,23 @@ const techLogos = {
   MongoDB: techIconDefinitions.MongoDB,
   PostGIS: techIconDefinitions.PostGIS,
   "Machine Learning": techIconDefinitions.Python,
+  "Deep Learning": { icon: SiPytorch, color: "#EE4C2C" },
   LangChain: techIconDefinitions.LangChain,
+  "RAG / LLM API": { icon: BsCpu, color: "#80D8A5" },
   Pandas: techIconDefinitions.Python,
-  "Data Analysis": techIconDefinitions.SQL,
   Docker: techIconDefinitions.Docker,
   "Git / GitHub": techIconDefinitions.GitHub,
   "CI/CD": techIconDefinitions.Git,
   Postman: techIconDefinitions.Postman,
   "REST API": techIconDefinitions["API REST"],
-  "VS Code": techIconDefinitions.Git,
-  "IntelliJ IDEA": techIconDefinitions.Java,
-  "Google Chrome": techIconDefinitions.Git,
+  "VS Code": VsCodeLogo,
+  "IntelliJ IDEA": IntellijLogo,
   JWT: techIconDefinitions.JWT,
   Swagger: techIconDefinitions.Swagger,
   Jira: { icon: SiJira, color: "#2684FF" },
   OAuth: { icon: FaKey, color: "#3C79A5" },
   "Spring Security": { icon: SiSpringsecurity, color: "#6DB33F" },
-  "POO": { icon: FaJava, color: "#E76F00" },
-  Conception: { icon: AiOutlineTool, color: "#F2B233" },
+  "UML / Merise": { icon: AiOutlineTool, color: "#F2B233" },
 };
 
 const certificateImages = {
@@ -163,12 +140,12 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
   const content = lang === "en" ? {
     activityNav: "Days I Code",
     heroEyebrow: "HELLO, I AM",
-    heroRole: "Information Systems Engineering",
-    heroDescription: "I build reliable web applications, from interface to API. Passionate about development, databases, AI and new technologies.",
+    heroRole: "M2 Information Systems Engineering",
+    heroDescription: "I build complete web applications with Spring Boot, FastAPI and React, and integrate machine learning models and LLM APIs into them.",
     viewProjects: "VIEW MY PROJECTS",
     downloadCv: "DOWNLOAD CV",
     quote: <>Rigorous, autonomous<br />and solution-oriented.</>,
-    quoteCopy: "Looking for an internship opportunity to contribute to innovative projects.",
+    quoteCopy: "Looking for a 6-month final-year internship (PFE) starting February 2027.",
     scroll: "SCROLL TO EXPLORE",
     aboutTag: "ABOUT",
     aboutTitle: <>Develop with method,<br /><em>learn with curiosity.</em></>,
@@ -183,19 +160,19 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
     experienceTitle: <>My internships and<br /><em>professional experience.</em></>,
     projectsTag: "MY PROJECTS",
     projectsTitle: "Featured Projects",
-    projectsCopy: "All my GitHub repositories, ranked from professional projects to academic work.",
+    projectsCopy: "A selection of my professional, personal and academic projects.",
     certificationsTag: "CERTIFICATIONS",
     certificationsTitle: <>Verified knowledge,<br /><em>ready to ship.</em></>,
   } : {
     activityNav: "Mes journées de Code",
     heroEyebrow: "BONJOUR, JE SUIS",
-    heroRole: "Ingénierie des Systèmes d'Information",
-    heroDescription: "Je conçois des applications web fiables, de l'interface jusqu'à l'API. Passionné par le développement, les bases de données, l'IA et les nouvelles technologies.",
+    heroRole: "M2 Ingénierie des Systèmes d'Information",
+    heroDescription: "Je développe des applications web complètes avec Spring Boot, FastAPI et React, et j'y intègre des modèles de machine learning et des API LLM.",
     viewProjects: "VOIR MES PROJETS",
     downloadCv: "TÉLÉCHARGER LE CV",
     quote: <>Rigoureux, autonome<br />et orienté résolution.</>,
-    quoteCopy: "À la recherche d'une opportunité de stage pour contribuer à des projets innovants.",
-    scroll: "SCROLL TO EXPLORE",
+    quoteCopy: "À la recherche d'un stage PFE de 6 mois à partir de février 2027.",
+    scroll: "DÉFILER POUR DÉCOUVRIR",
     aboutTag: "À PROPOS",
     aboutTitle: <>Développer avec méthode,<br /><em>apprendre avec curiosité.</em></>,
     expertiseTag: "CE QUE JE FAIS",
@@ -209,31 +186,26 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
     experienceTitle: <>Mes stages et<br /><em>expériences professionnelles.</em></>,
     projectsTag: "MES PROJETS",
     projectsTitle: "Projets présentés",
-    projectsCopy: "Tous mes dépôts GitHub, classés des projets professionnels aux réalisations académiques.",
+    projectsCopy: "Une sélection de mes projets professionnels, personnels et académiques.",
     certificationsTag: "CERTIFICATIONS",
     certificationsTitle: <>Connaissances validées,<br /><em>prêtes à être mises en œuvre.</em></>,
   };
   const aboutCopy = lang === "en" ? [
-    "Hello! I am Brahim Semlali, based in Marrakech, Morocco. I am a Full Stack developer and an M2 Information Systems Engineering student at the Faculty of Sciences Semlalia.",
-    "I have strong skills in web, mobile and desktop development, information systems design and database management. I work with Java, JavaScript, Python, React.js, Django, Spring Boot and FastAPI.",
-    "Rigorous, autonomous and solution-oriented, I am currently looking for an internship opportunity to contribute to innovative projects.",
+    "Hello! I am Brahim Semlali, based in Marrakech, Morocco. I am a Full Stack & AI developer and an M2 Information Systems Engineering student at the Faculty of Sciences Semlalia.",
+    "Over three internships I have built complete applications with Java Spring Boot, Python (FastAPI, Django) and React.js. I also integrate AI solutions based on machine learning, reinforcement learning and LLMs, from data preparation to deployment.",
+    "Rigorous, autonomous and solution-oriented, I am looking for a 6-month final-year internship (PFE) starting February 2027.",
   ] : [
-    "Bonjour ! Je suis Brahim Semlali, basé à Marrakech, Maroc. Je suis développeur Full Stack et étudiant en M2 Ingénierie des Systèmes d'Information à la Faculté des Sciences Semlalia.",
-    "Je possède des compétences solides en développement web, mobile et desktop, en conception de systèmes d'information et en gestion de bases de données. Je maîtrise notamment Java, JavaScript, Python, React.js, Django, Spring Boot et FastAPI.",
-    "Rigoureux, autonome et orienté résolution de problèmes, je suis actuellement à la recherche d'une opportunité de stage pour contribuer à des projets innovants.",
+    "Bonjour ! Je suis Brahim Semlali, basé à Marrakech, Maroc. Je suis développeur Full Stack & IA et étudiant en M2 Ingénierie des Systèmes d'Information à la Faculté des Sciences Semlalia.",
+    "Au cours de trois stages, j'ai développé des applications complètes avec Java Spring Boot, Python (FastAPI, Django) et React.js. J'intègre aussi des solutions d'IA basées sur le machine learning, l'apprentissage par renforcement et les LLM, de la préparation des données au déploiement.",
+    "Rigoureux, autonome et orienté résolution de problèmes, je suis à la recherche d'un stage PFE de 6 mois à partir de février 2027.",
   ];
   const localizedExpertise = lang === "en" ? [
     { title: "Full Stack Development", description: "Reliable applications from user interface to API.", tags: "React · Spring Boot · Django" },
     { title: "Databases", description: "Designing, managing and using databases for business needs.", tags: "PostgreSQL · MySQL · SQL" },
     { title: "Web Development", description: "Modern, responsive and accessible interfaces.", tags: "JavaScript · TypeScript · React" },
-    { title: "AI & Machine Learning", description: "Exploring AI and integrating machine learning features.", tags: "Python · FastAPI · LangChain" },
-    { title: "Tools & DevOps", description: "Containerization, automation and delivery best practices.", tags: "Docker · GitHub · CI/CD" },
+    { title: "AI & Machine Learning", description: "Machine learning and deep learning models, LLM APIs, from data preparation to deployment.", tags: "Python · PyTorch · FastAPI · LangChain" },
+    { title: "Tools & DevOps", description: "Containerization, automation and delivery best practices.", tags: "Docker · Postman · Jira" },
   ] : expertise;
-  const localizedProjects = lang === "en" ? [
-    { ...projects[0], title: "S7aFit", description: "HealthTech platform with AI coach, meal recognition, personalized plans and analytics dashboard." },
-    { ...projects[1], title: "Life Cycle Token", description: "Portal for managing the lifecycle of bank payment tokens, built at Titrit Technologies." },
-    { ...projects[2], title: "PFE Internship Management", description: "Application managing the lifecycle of internships: students, companies, supervisors and approvals." },
-  ] : projects;
   const otherProjectsCard = {
     image: null,
     title: lang === "en" ? "Other projects" : "Autres projets",
@@ -244,17 +216,16 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
   };
   const techGroupLabels = lang === "en" ? {} : { Languages: "Langages", Frameworks: "Frameworks", Databases: "Bases de données", "Data & AI": "Data & IA", DevOps: "DevOps", "Tech & Other": "Tech & autres" };
   const navItems = [
-    ["about", t("nav.about")], ["education", t("about.education")], ["expertise", t("about.skills")], ["experience", t("nav.experience")], ["projects", t("nav.projects")], ["github", content.activityNav], ["certifications", t("nav.certifications")],
+    ["about", t("nav.about")], ["education", lang === "en" ? "Education" : "Formation"], ["expertise", t("about.skills")], ["experience", t("nav.experience")], ["projects", t("nav.projects")], ["github", content.activityNav], ["certifications", t("nav.certifications")],
   ];
   const [activeTech, setActiveTech] = useState("Frameworks");
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [githubProjects, setGithubProjects] = useState([]);
   const terminalBodyRef = useRef(null);
   const [terminalLines, setTerminalLines] = useState([
-    ["whoami", "brahim_semlali"], ["role", lang === "en" ? "Full Stack Developer" : "Développeur Full Stack"], ["expertise", "React.js\nSpring Boot\nDjango REST\nPostgreSQL\nIA & Machine Learning"], ["status", lang === "en" ? "AVAILABLE FOR AN INTERNSHIP" : "DISPONIBLE POUR UN STAGE"],
+    ["whoami", "brahim_semlali"], ["role", lang === "en" ? "Full Stack & AI Developer" : "Développeur Full Stack & IA"], ["expertise", "React.js\nSpring Boot\nDjango REST\nPostgreSQL\nIA & Machine Learning"], ["status", lang === "en" ? "PFE INTERNSHIP - FROM FEBRUARY 2027" : "STAGE PFE - DISPONIBLE DÈS FÉVRIER 2027"],
   ]);
 
   useEffect(() => {
@@ -262,23 +233,10 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
   }, []);
 
   useEffect(() => {
-    axios.get(`https://api.github.com/users/${portfolioData.projects.githubUser}/repos`, { params: { per_page: 100, sort: "updated" } })
-      .then(({ data }) => {
-        const featuredRepositories = portfolioData.projects.featuredRepositories || FEATURED_REPOSITORIES;
-        const repos = data.filter((repo) => featuredRepositories.includes(repo.name));
-        repos.sort((a, b) => featuredRepositories.indexOf(a.name) - featuredRepositories.indexOf(b.name));
-        setGithubProjects(repos);
-      })
-      .catch(() => setGithubProjects([]));
-  }, [portfolioData.projects.githubUser, portfolioData.projects.featuredRepositories]);
-
-  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      const visible = entries.find((entry) => entry.isIntersecting);
       if (visible) setActiveSection(visible.target.id);
-    }, { threshold: 0.5 });
+    }, { rootMargin: "-45% 0px -54% 0px" });
     document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
@@ -310,23 +268,22 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
     }
     event.currentTarget.value = "";
   };
-  const displayProjects = githubProjects.length
-    ? githubProjects.map((repo, index) => {
-      const override = { ...(PROJECT_OVERRIDES[repo.name] || {}), ...(portfolioData.projects.overrides?.[repo.name] || {}) };
-      const image = override.imageUrl || override.logoUrl || [blogImage, chatifyImage, leafImage][index % 3];
-      const tags = override.stack || [repo.language].filter(Boolean);
-      return {
-        image,
-        videoUrl: override.videoUrl,
-        demoUrl: override.demoUrl || override.demoLink,
-        title: localizedText(override.title, lang, repo.name.replace(/[_-]/g, " ")),
-        description: localizedText(override.description, lang, repo.description || (lang === "en" ? "Project available on my GitHub profile." : "Projet disponible sur mon profil GitHub.")),
-        tags: Array.isArray(tags) ? tags : String(tags).split(",").map((tag) => tag.trim()).filter(Boolean),
-        link: override.demoUrl || override.demoLink || repo.html_url,
-        githubLink: repo.html_url,
-      };
-    })
-    : localizedProjects.map((project) => ({ ...project, link: "https://github.com/Brahim-semlali" }));
+  const displayProjects = portfolioData.projects.featuredRepositories.map((name, index) => {
+    const override = { ...(PROJECT_OVERRIDES[name] || {}), ...(portfolioData.projects.overrides?.[name] || {}) };
+    const githubLink = `https://github.com/${portfolioData.projects.githubUser}/${name}`;
+    const demoUrl = override.demoUrl || override.demoLink;
+    const tags = override.stack || [];
+    return {
+      image: override.imageUrl || override.logoUrl || [blogImage, chatifyImage, leafImage][index % 3],
+      videoUrl: override.videoUrl,
+      demoUrl,
+      title: localizedText(override.title, lang, name.replace(/[_-]/g, " ")),
+      description: localizedText(override.description, lang, lang === "en" ? "Project available on my GitHub profile." : "Projet disponible sur mon profil GitHub."),
+      tags: Array.isArray(tags) ? tags : String(tags).split(",").map((tag) => tag.trim()).filter(Boolean),
+      link: demoUrl || githubLink,
+      githubLink,
+    };
+  });
   const customProjects = (portfolioData.projects.custom || []).map((project) => ({
     ...project,
     image: project.imageUrl || project.logoUrl || null,
@@ -345,7 +302,7 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
         <nav className={`main-nav ${mobileMenuOpen ? "open" : ""}`} aria-label={t("nav.pageNavigation")}>
           {navItems.map(([id, label]) => <button key={id} className={activeSection === id ? "active" : ""} onClick={() => scrollTo(id)}>{label}</button>)}
         </nav>
-        <button className="header-cta" onClick={() => scrollTo("contact")}>LET&apos;S BUILD SOMETHING <AiOutlineArrowDown /></button>
+        <button className="header-cta" onClick={() => scrollTo("contact")}>{lang === "en" ? "CONTACT ME" : "ME CONTACTER"} <AiOutlineArrowDown /></button>
       </header>
       <div className="side-tools">
         <button aria-label="Change language" onClick={() => setLang(lang === "fr" ? "en" : "fr")}><AiOutlineGlobal /><span className="language-toggle-label">{lang.toUpperCase()}</span></button>
@@ -368,31 +325,31 @@ function PortfolioExperience({ activeIndex = 0, setActiveIndex, selectPortrait }
           ))}
         </div>
       </nav>
-      {chatOpen && <div className="chat-bubble"><span>ASSISTANT / ONLINE</span><strong>{activeSection === "experience" ? "Let me show you where I worked." : activeSection === "projects" ? "Want to see what I can build?" : "Tell me what you want to explore."}</strong><button onClick={() => { setChatOpen(false); scrollTo(activeSection === "experience" ? "experience" : "projects"); }}>Explore section <AiOutlineArrowDown /></button></div>}
+      {chatOpen && <div className="chat-bubble"><span>ASSISTANT / ONLINE</span><strong>{activeSection === "experience" ? (lang === "en" ? "Here is where I worked." : "Voici où j'ai travaillé.") : (lang === "en" ? "Want to see what I can build?" : "Envie de voir ce que je sais construire ?")}</strong><button onClick={() => { setChatOpen(false); scrollTo(activeSection === "experience" ? "experience" : "projects"); }}>{lang === "en" ? "Explore" : "Découvrir"} <AiOutlineArrowDown /></button></div>}
 
       <main>
         <section id="home" className="hero-section page-section">
-          <div className="hero-copy reveal"><p className="eyebrow">{content.heroEyebrow} <i /></p><h1><span>BRAHIM</span><br />SEMLALI</h1><h2>{lang === "en" ? "Full Stack Developer & M2 student" : "Développeur Full Stack & étudiant M2"}</h2><p className="hero-role">{content.heroRole} <span>|</span></p><p className="hero-description">{content.heroDescription}</p><div className="hero-actions"><button className="primary-button" onClick={() => scrollTo("projects")}>{content.viewProjects} <AiOutlineArrowDown /></button><a href="/Brahim_Semlali_CV.pdf" className="text-button" download="Brahim_Semlali_CV.pdf">{content.downloadCv} <AiOutlineArrowDown /></a></div><div className="social-row"><a href="https://www.linkedin.com/in/brahim-semlali/" aria-label="LinkedIn"><AiFillLinkedin /></a><a href="https://github.com/Brahim-semlali" aria-label="GitHub"><AiFillGithub /></a><a href="https://instagram.com" aria-label="Instagram"><AiFillInstagram /></a><a href="https://facebook.com" aria-label="Facebook"><FaFacebookF /></a><a href="mailto:semlalibrahim34@gmail.com" aria-label="Email"><AiOutlineMail /></a></div></div>
+          <div className="hero-copy reveal"><p className="eyebrow">{content.heroEyebrow} <i /></p><h1><span>BRAHIM</span><br />SEMLALI</h1><h2>{lang === "en" ? "Full Stack & AI Developer" : "Développeur Full Stack & IA"}</h2><p className="hero-role">{content.heroRole} <span>|</span></p><p className="hero-description">{content.heroDescription}</p><div className="hero-actions"><button className="primary-button" onClick={() => scrollTo("projects")}>{content.viewProjects} <AiOutlineArrowDown /></button><a href="/Brahim_Semlali_CV.pdf" className="text-button" download="Brahim_Semlali_CV.pdf">{content.downloadCv} <AiOutlineArrowDown /></a></div><div className="social-row"><a href="https://www.linkedin.com/in/brahim-semlali-891742351/" aria-label="LinkedIn"><AiFillLinkedin /></a><a href="https://github.com/Brahim-semlali" aria-label="GitHub"><AiFillGithub /></a><a href="mailto:semlalibrahim34@gmail.com" aria-label="Email"><AiOutlineMail /></a></div></div>
           <div className="hero-quote reveal"><span>“</span><blockquote>{content.quote}</blockquote><i /><p>{content.quoteCopy}</p></div>
           <button className="scroll-cue" onClick={() => scrollTo("about")}><span>{content.scroll}</span><AiOutlineArrowDown /></button>
         </section>
 
-        <section id="about" className="page-section about-section"><div className="section-heading reveal"><p className="eyebrow">{content.aboutTag} <i /></p><h2>{content.aboutTitle}</h2>{aboutCopy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><div className="section-label"><span>{content.expertiseTag}</span><i /></div><h2 id="expertise-legacy" className="display-title">{content.expertiseTitle}</h2><p className="muted-copy">{content.expertiseCopy}</p><div className="expertise-grid">{localizedExpertise.map((item, index) => <article className="expertise-card" key={item.title}><div className="card-top"><span className="card-icon">{expertise[index].icon}</span><b>0{index + 1}</b></div><h3>{item.title}</h3><p>{item.description}</p><div className="expertise-tools">{expertise[index].tools.map(([ToolIcon, color], toolIndex) => <ToolIcon key={`${item.title}-${toolIndex}`} style={{ color }} title={item.tags.split(" · ")[toolIndex]} />)}</div><div className="card-tags">{item.tags.split(" · ").map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}</div><div className="combined-tech-block"><div className="combined-tech-heading"><div><span className="section-label">{lang === "en" ? "TECH STACK" : "STACK TECHNIQUE"}</span><h3>{lang === "en" ? "Core technologies" : "Technologies clés"}</h3></div><p>{content.dossierCopy}</p></div><div className="tech-tabs">{Object.keys(techGroups).map((group, index) => <button className={activeTech === group ? "active" : ""} key={group} onClick={() => setActiveTech(group)}><span>0{index + 1}</span>{techGroupLabels[group] || group}</button>)}</div><div className="tech-grid">{techGroups[activeTech].map((tech, index) => { const logo = techLogos[tech]; const Logo = logo?.icon; return <article className="tech-card" key={tech} style={{ "--card-index": index }}><div className="tech-symbol">{typeof logo === "string" ? <img src={logo} alt={`${tech} logo`} /> : Logo ? <Logo style={{ color: logo.color }} aria-label={`${tech} logo`} /> : tech.slice(0, 2).toUpperCase()}</div><h3>{tech}</h3><p>{techGroupLabels[activeTech] || activeTech}</p><span>0{index + 1}</span></article>; })}</div></div></section>
+        <section id="about" className="page-section about-section"><div className="section-heading reveal"><p className="eyebrow">{content.aboutTag} <i /></p><h2>{content.aboutTitle}</h2>{aboutCopy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
 
-        <section id="education" className="page-section education-section"><div className="education-panel"><div className="section-label"><span>{content.educationTag}</span><i /></div><h2 className="display-title education-title">{lang === "en" ? "Education" : "Formation"}</h2><div className="education-list-new"><article><b>2025 – 2027</b><h3>Master {lang === "en" ? "Information Systems Engineering" : "Ingénierie des Systèmes d&apos;Information"}</h3><p>Faculté des Sciences Semlalia</p></article><article><b>2024 – 2025</b><h3>{lang === "en" ? "Professional Bachelor in Computer Engineering" : "Licence Professionnelle en Génie Informatique"}</h3><p>FPT Taroudant · {lang === "en" ? "Good honours" : "Mention Bien"}</p></article><article><b>2022 – 2024</b><h3>{lang === "en" ? "University Diploma in Computer Engineering" : "DEUP en Génie Informatique"}</h3><p>FPT Taroudant · {lang === "en" ? "Good standing" : "Mention Assez Bien"}</p></article></div><p className="language-line"><strong>{lang === "en" ? "Languages:" : "Langues :"}</strong> {lang === "en" ? "Arabic (native), French (good), English (intermediate)." : "Arabe (langue maternelle), Français (bon niveau), Anglais (intermédiaire)."}</p></div></section>
+        <section id="education" className="page-section education-section"><div className="education-panel"><div className="section-label"><span>{content.educationTag}</span><i /></div><h2 className="display-title education-title">{lang === "en" ? "Education" : "Formation"}</h2><div className="education-list-new"><article><b>2025 – 2027</b><h3>Master {lang === "en" ? "Information Systems Engineering" : "Ingénierie des Systèmes d'Information"}</h3><p>Faculté des Sciences Semlalia</p></article><article><b>2024 – 2025</b><h3>{lang === "en" ? "Professional Bachelor in Computer Engineering" : "Licence Professionnelle en Génie Informatique"}</h3><p>FPT Taroudant · {lang === "en" ? "Good honours" : "Mention Bien"}</p></article><article><b>2022 – 2024</b><h3>{lang === "en" ? "University Diploma in Computer Engineering" : "DEUP en Génie Informatique"}</h3><p>FPT Taroudant · {lang === "en" ? "Good standing" : "Mention Assez Bien"}</p></article></div><p className="language-line"><strong>{lang === "en" ? "Languages:" : "Langues :"}</strong> {lang === "en" ? "Arabic (native), French (good), English (intermediate)." : "Arabe (langue maternelle), Français (bon niveau), Anglais (intermédiaire)."}</p></div></section>
 
         <ExpertiseTechnologyPanel localizedExpertise={localizedExpertise} expertise={expertise} activeTech={activeTech} setActiveTech={setActiveTech} lang={lang} techGroupLabels={techGroupLabels} description={content.dossierCopy} title={content.expertiseTitle} copy={content.expertiseCopy} customLogos={portfolioData.skills.logos} />
 
-        <section id="experience" className="page-section experience-section"><div className="section-label"><span>{content.experienceTag}</span><i /></div><h2 className="display-title">{content.experienceTitle}</h2><div className="timeline">{[...experienceData].reverse().map((item, index) => <article className={`timeline-item ${index % 2 ? "right" : "left"}`} key={item.id}><div className="timeline-dot"><BsBriefcase /></div><div className="timeline-date">{item.period}</div><div className="experience-card"><span className="card-number">0{index + 1}</span><p className="orange-label">{item.location}</p><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.shortDescription}</p><p>{item.fullDescription}</p><ul>{item.tasks.map((task) => <li key={task}>{task}</li>)}</ul><div className="tag-list">{item.stack.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
+        <section id="experience" className="page-section experience-section"><div className="section-label"><span>{content.experienceTag}</span><i /></div><h2 className="display-title">{content.experienceTitle}</h2><div className="timeline">{[...experienceData].reverse().map((item) => localizeExperience(item, lang)).map((item, index) => <article className={`timeline-item ${index % 2 ? "right" : "left"}`} key={item.id}><div className="timeline-dot"><BsBriefcase /></div><div className="timeline-date">{item.period}</div><div className="experience-card"><span className="card-number">0{index + 1}</span><p className="orange-label">{item.location}</p><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.fullDescription}</p><ul>{item.tasks.map((task) => <li key={task}>{task}</li>)}</ul><div className="tag-list">{item.stack.map((tag) => <span key={tag}>{tag}</span>)}</div></div></article>)}</div></section>
 
         <section id="projects" className="page-section projects-section"><div className="center-heading"><p className="eyebrow">{content.projectsTag} <i /></p><h2 className="display-title">{content.projectsTitle}</h2><p className="muted-copy">{content.projectsCopy}</p></div><div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${project.isOtherProjects ? "other-projects-card" : ""}`} key={`${project.title}-${index}`}><div className="project-image">{project.videoUrl ? <video src={project.videoUrl} controls preload="metadata" /> : project.image ? <img src={project.image} alt={`${project.title} logo`} /> : <AiFillGithub aria-hidden="true" />}<span>0{index + 1}</span></div><div className="project-content"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a className="project-link" href={project.link} target="_blank" rel="noreferrer">{project.demoUrl ? (lang === "en" ? "VIEW DEMO" : "VOIR LA DÉMO") : (lang === "en" ? "VIEW ON GITHUB" : "VOIR SUR GITHUB")} <AiOutlineArrowDown /></a>{project.githubLink && project.githubLink !== project.link && <a className="project-link" href={project.githubLink} target="_blank" rel="noreferrer">GitHub <AiFillGithub /></a>}</div></div></article>)}</div></section>
 
-        <section id="certifications" className="page-section certifications-section"><div className="section-label"><span>{content.certificationsTag}</span><i /></div><h2 className="display-title">{content.certificationsTitle}</h2><div className="cert-grid">{certifications.map((cert, index) => <article className="cert-card" key={cert.id}><div className="cert-image-wrap">{certificateImages[cert.id] ? <img src={certificateImages[cert.id]} alt={`${cert.title} certificate`} /> : <div className="cert-image-fallback"><AiOutlineCheckCircle /></div>}<span className="card-number">0{index + 1}</span></div><div className="cert-content"><p className="orange-label">{cert.issuer}</p><h3>{cert.title}</h3><p>{cert.year} · {cert.description}</p><div className="tag-list">{cert.skills.map((skill) => <span key={skill}>{skill}</span>)}</div><a href={cert.verifyUrl} target="_blank" rel="noreferrer">{lang === "en" ? "VERIFY CREDENTIAL" : "VÉRIFIER LE CERTIFICAT"} <AiOutlineArrowDown /></a></div></article>)}</div></section>
+        <section id="certifications" className="page-section certifications-section"><div className="section-label"><span>{content.certificationsTag}</span><i /></div><h2 className="display-title">{content.certificationsTitle}</h2><div className="cert-grid">{certifications.map((cert, index) => <article className="cert-card" key={cert.id}><div className="cert-image-wrap">{certificateImages[cert.id] ? <img src={certificateImages[cert.id]} alt={`${cert.title} certificate`} /> : <div className="cert-image-fallback"><AiOutlineCheckCircle /></div>}<span className="card-number">0{index + 1}</span></div><div className="cert-content"><p className="orange-label">{cert.issuer}</p><h3>{cert.title}</h3><p>{cert.year} · {localizedText(cert.description, lang)}</p><div className="tag-list">{localizedText(cert.skills, lang).map((skill) => <span key={skill}>{skill}</span>)}</div><a href={cert.verifyUrl} target="_blank" rel="noreferrer">{lang === "en" ? "VERIFY CREDENTIAL" : "VÉRIFIER LE CERTIFICAT"} <AiOutlineArrowDown /></a></div></article>)}</div></section>
 
         <Github />
         <Leetcode />
 
-        <section id="contact" className="contact-section page-section"><div><p className="eyebrow">HAVE A PROJECT IN MIND? <i /></p><h2>Let&apos;s make something<br /><em>meaningful.</em></h2><a className="primary-button" href="mailto:semlalibrahim34@gmail.com">START A CONVERSATION <AiOutlineSend /></a></div><div className="contact-meta"><span>BS // SYSTEM READY</span><strong>Available for meaningful collaborations</strong><a href="mailto:semlalibrahim34@gmail.com">semlalibrahim34@gmail.com</a><small>© 2026 Brahim Semlali. Built with intention.</small></div></section>
+        <section id="contact" className="contact-section page-section"><div><p className="eyebrow">CONTACT <i /></p><h2>{lang === "en" ? <>Let&apos;s work<br /><em>together.</em></> : <>Travaillons<br /><em>ensemble.</em></>}</h2><a className="primary-button" href="mailto:semlalibrahim34@gmail.com">{lang === "en" ? "SEND ME AN EMAIL" : "M'ÉCRIRE UN E-MAIL"} <AiOutlineSend /></a></div><div className="contact-meta"><span>{lang === "en" ? "PFE INTERNSHIP 2027" : "STAGE PFE 2027"}</span><strong>{lang === "en" ? "Available for 6 months from February 2027" : "Disponible 6 mois à partir de février 2027"}</strong><a href="mailto:semlalibrahim34@gmail.com">semlalibrahim34@gmail.com</a><small>© {new Date().getFullYear()} Brahim Semlali</small></div></section>
       </main>
 
       {terminalOpen && (

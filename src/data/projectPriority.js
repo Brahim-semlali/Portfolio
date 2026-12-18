@@ -1,6 +1,7 @@
 /** Ordre de priorité d'affichage (du plus important au moins important) */
 export const PROJECT_PRIORITY = [
   "Calorie_Mate_App_FrontEnd",
+  "road-damage-tl",
   "life-cycle-token",
   "Learn_Strategies",
   "Vactis-Backend",
@@ -24,11 +25,19 @@ export const PROJECT_OVERRIDES = {
   Calorie_Mate_App_FrontEnd: {
     title: { fr: "S7aFit", en: "S7aFit" },
     description: {
-      fr: "Plateforme SaaS HealthTech : coach IA 24h/24, reconnaissance de repas par photo (ML), plans nutrition et entraînement personnalisés, prédictions d'évolution du poids et dashboard analytique.",
-      en: "HealthTech SaaS platform: 24/7 AI coach, photo-based meal recognition (ML), personalized nutrition and training plans, weight predictions and analytics dashboard.",
+      fr: "Plateforme HealthTech de coaching personnalisé en microservices (FR/AR/EN) : modèle d'apprentissage par renforcement pour les besoins caloriques, reconnaissance de repas par photo et coach IA via API LLM.",
+      en: "HealthTech personalized coaching platform built with microservices (FR/AR/EN): reinforcement learning model for calorie needs, photo-based meal recognition and an AI coach powered by an LLM API.",
     },
-    demoLink: "https://s7afit-web.fly.dev",
-    stack: ["React", "TypeScript", "JavaScript"],
+    demoLink: "https://s7afit2-web.fly.dev",
+    stack: ["React", "Node.js", "FastAPI", "PostgreSQL", "OAuth 2.0"],
+  },
+  "road-damage-tl": {
+    title: { fr: "Road Damage", en: "Road Damage" },
+    description: {
+      fr: "Classification de l'état des routes par deep learning : CNN et 4 modèles pré-entraînés (ViT, NFNet, ConvNeXtV2, AlexNet) en transfer learning. F1-score de 95,4 %, explications Grad-CAM et démo Streamlit.",
+      en: "Road condition classification with deep learning: a CNN and 4 pretrained models (ViT, NFNet, ConvNeXtV2, AlexNet) with transfer learning. 95.4% F1-score, Grad-CAM explanations and a Streamlit demo.",
+    },
+    stack: ["PyTorch", "FastAPI", "Streamlit", "MLflow"],
   },
   "life-cycle-token": {
     title: { fr: "Life Cycle Token", en: "Life Cycle Token" },
@@ -48,7 +57,7 @@ export const PROJECT_OVERRIDES = {
     stack: ["React", "TypeScript", "MongoDB"],
   },
   "Vactis-Backend": {
-    title: { fr: "Vactis — Backend", en: "Vactis — Backend" },
+    title: { fr: "Vactis", en: "Vactis" },
     description: {
       fr: "API REST Spring Boot pour le suivi de la relation médecins-laboratoire : portefeuille de prescripteurs, indicateurs d'activité et détection d'inactivité.",
       en: "Spring Boot REST API for physician–lab relationship tracking: prescriber portfolio, activity metrics and inactivity detection.",
@@ -76,14 +85,14 @@ export const PROJECT_OVERRIDES = {
   },
   Gestion_stage_pfe_BackEnd: {
     title: {
-      fr: "Gestion Stages PFE — Backend",
-      en: "Internship Management — Backend",
+      fr: "Gestion des stages PFE",
+      en: "Internship Management",
     },
     description: {
-      fr: "Backend Spring Boot pour la gestion complète des stages PFE : étudiants, entreprises, encadrants académiques et suivi des validations.",
-      en: "Spring Boot backend for internship management: students, companies, academic supervisors and validation tracking.",
+      fr: "Application React / Spring Boot pour la gestion des stages PFE : étudiants, entreprises, encadrants académiques et suivi des validations.",
+      en: "React / Spring Boot application for internship management: students, companies, academic supervisors and validation tracking.",
     },
-    stack: ["Java", "Spring Boot"],
+    stack: ["Java", "Spring Boot", "React"],
   },
   StoreSemlali: {
     title: { fr: "Store Semlali", en: "Store Semlali" },

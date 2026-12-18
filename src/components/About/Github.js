@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import GitHubCalendar from "react-github-calendar";
 import { Row } from "react-bootstrap";
-import { SiAzuredevops, SiDocker, SiGithubactions, SiGitlab, SiJenkins, SiKubernetes } from "react-icons/si";
+import { SiDocker, SiGit, SiGithubactions, SiPostman } from "react-icons/si";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 const GITHUB_USER = "Brahim-semlali";
@@ -100,10 +100,8 @@ function Github() {
   const engineeringTools = [
     { name: "GitHub Actions", icon: SiGithubactions, color: "#2088FF" },
     { name: "Docker", icon: SiDocker, color: "#2496ED" },
-    { name: "Kubernetes", icon: SiKubernetes, color: "#326CE5" },
-    { name: "Jenkins", icon: SiJenkins, color: "#D24939" },
-    { name: "GitLab CI/CD", icon: SiGitlab, color: "#FC6D26" },
-    { name: "Azure DevOps", icon: SiAzuredevops, color: "#0078D7" },
+    { name: "Git", icon: SiGit, color: "#F05032" },
+    { name: "Postman", icon: SiPostman, color: "#FF6C37" },
   ];
 
   return (

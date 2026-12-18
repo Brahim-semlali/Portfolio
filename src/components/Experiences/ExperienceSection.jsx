@@ -4,9 +4,11 @@ import Container from "react-bootstrap/esm/Container";
 import Row from "react-bootstrap/esm/Row";
 import Col from "react-bootstrap/esm/Col";
 import ExperienceCard from "./ExperienceCard";
-import experienceData from "./experienceData";
+import rawExperienceData, { localizeExperience } from "./experienceData";
 import { useLanguage } from "../../i18n/LanguageContext";
 import "./ExperienceSection.css";
+
+const experienceData = rawExperienceData.map((item) => localizeExperience(item, "fr"));
 
 export default function ExperienceSection() {
     const { t } = useLanguage();

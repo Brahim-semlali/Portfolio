@@ -1,0 +1,6 @@
+# Fichiers binaires : ne jamais convertir les fins de ligne (sinon le PDF est corrompu)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
